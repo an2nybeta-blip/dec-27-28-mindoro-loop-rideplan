@@ -9,3 +9,7 @@ Not downloaded (Wikimedia rate limit): Lumang Simbahan ng Sablayan, NHCP photo, 
 https://commons.wikimedia.org/wiki/File:Lumang_Simbahan_ng_Sablayan_(1).jpg
 
 Thumbnails are 1280 px wide. Credit the author and license when posting.
+
+## AI illustrations (not real photos)
+
+`day1-parola-AI.jpg` and `day1-bulalacao-AI.jpg` were generated with ElevenLabs (gpt-image-2.5-sunburst) on Dec 25, 2026. They are labeled "AI illustration" on the image. The real places may look different.
