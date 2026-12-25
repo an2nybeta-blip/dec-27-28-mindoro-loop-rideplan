@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b5c6b">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:type" content="website">
+__OGIMG__<meta name="claude:search" content="Mobile ride plan for a two-day motorcycle island loop: a route overview with Google Maps direction buttons, each day's timeline with time gates, lodging picks and backups, emergency contacts per town, budget and content plan. Big buttons and short Taglish text, built for riders on phones. A road-trip itinerary app.">
+<style>
+:root{--sea:#0b5c6b;--sea2:#0e7c8f;--sand:#fff7e8;--ink:#1d2327;--mute:#5b6770;--line:#e3e7ea;--warn:#b42318;--warnbg:#fff1f0;--ok:#11743b;--okbg:#ecfdf3;--gold:#b7791f;--goldbg:#fffbeb;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f3f6f7;color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,var(--sea),var(--sea2));color:#fff;padding:18px 16px 14px;padding-top:calc(18px + env(safe-area-inset-top))}
+header h1{margin:0;font-size:24px;line-height:1.2}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+nav{position:sticky;top:0;z-index:2000;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700;min-height:46px;cursor:pointer}
+nav button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+main{max-width:720px;margin:0 auto;padding:14px 12px 80px}
+section{display:none}
+section.on{display:block}
+@media print{
+ @page{size:A4;margin:12mm}
+ html,body{background:#fff;font-size:12.5px}
+ header{padding:10px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ nav,.noprint,footer .noprint,.nextbar,.jump,#totop{display:none!important}
+ .tl:before,.stop:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .stop.next{outline:0;background:none}
+ main{max-width:none;padding:0}
+ section{display:block!important}
+ section+section{break-before:page}
+ .card{box-shadow:none;break-inside:auto;padding:10px;margin:0 0 8px}
+ .card h2,.alert b{break-after:avoid}
+ li,.dayrow,.alert{break-inside:avoid}
+ .card h2{font-size:16px}
+ .btn{min-height:0!important;padding:4px 8px!important;font-size:11px!important;margin:2px 2px 2px 0!important}
+ .big911{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--line)}
+.card h2{margin:0 0 10px;font-size:21px}
+.card h3{margin:14px 0 6px;font-size:18px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{background:var(--sand);border-radius:12px;padding:10px 12px}
+.chip b{display:block;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.chip span{font-size:20px;font-weight:800}
+.alert{border-radius:14px;padding:14px;margin:0 0 14px;font-size:17px;border:2px solid}
+.alert.red{background:var(--warnbg);border-color:#f5b5ae;color:#7a1a12}
+.alert.gold{background:var(--goldbg);border-color:#f3d48b;color:#6b4a0c}
+.alert.green{background:var(--okbg);border-color:#a6e3bf;color:#0b4d27}
+.alert>b:first-child{display:block;font-size:18px;margin-bottom:4px}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:4px;border-radius:4px;background:linear-gradient(var(--sea2),var(--sea))}
+.stop{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 0 14px;border-bottom:1px dashed var(--line);scroll-margin-top:80px}
+.stop:before{content:"";position:absolute;left:-21px;top:16px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--sea)}
+.stop.meal:before{border-color:#c2410c}.stop.gas:before{border-color:var(--gold)}.stop.cafe:before{border-color:#7c4a1e}
+.stop.next{background:#eef8fa;border-radius:12px;padding-left:8px;margin-left:-8px;outline:3px solid var(--sea2)}
+.stop:last-child{border-bottom:0}
+.time{align-self:flex-start;font-weight:800;font-size:15px;color:#fff;background:var(--sea);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ico{font-size:26px;line-height:1}
+.sbody{flex:1;min-width:0}
+.sname{font-weight:800;font-size:18px;word-wrap:break-word;margin-top:4px}
+.sname a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sea2);text-decoration-thickness:2px;text-underline-offset:3px}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px}
+.sbtns .btn{flex:1 1 140px;justify-content:center}
+details.food{background:#fff7ed;border-color:#fed7aa;margin:8px 0}
+details.food summary{font-size:16px;color:#9a3412}
+details.food .fl{margin-top:8px;font-size:15.5px;line-height:1.7}
+details.food .fl a{color:#9a3412}
+.fnote{font-size:13px;color:var(--mute);margin-top:6px}
+.nearby{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.nearby .nb{flex:1 1 150px;text-align:center;background:#fff;border:2px solid #c2410c;color:#9a3412!important;border-radius:12px;padding:10px;font-weight:800;text-decoration:none;min-height:44px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;background:#fff;border:2px solid var(--sea);color:var(--sea);border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;font-size:15px;min-height:42px;display:flex;align-items:center}
+.nextbar{position:relative;background:var(--sea);color:#fff;border-radius:14px;padding:12px 14px;margin:0 0 14px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.nextbar b{font-size:18px}.nextbar .btn{background:#fff;color:var(--sea);margin:8px 8px 0 0;min-height:40px;padding:8px 12px}
+.count{font-size:28px;font-weight:900;color:var(--sea)}
+#totop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2100;width:52px;height:52px;border-radius:50%;border:0;background:var(--sea);color:#fff;font-size:24px;box-shadow:0 4px 12px rgba(0,0,0,.25);display:none;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.strip .sl a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sea2);text-underline-offset:3px}
+.snote{color:var(--mute);font-size:15.5px;margin:2px 0 8px}
+.leg{margin:2px 0 2px 22px;padding:6px 12px;border-left:4px solid var(--sea2);color:var(--mute);font-size:15px;background:#f6fafb;border-radius:0 10px 10px 0}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--sea);color:#fff;text-decoration:none;border-radius:12px;padding:10px 14px;font-weight:700;font-size:16px;min-height:44px;border:0;cursor:pointer}
+.btn.alt{background:#fff;color:var(--sea);border:2px solid var(--sea)}
+.btn.big{width:100%;justify-content:center;font-size:18px;min-height:54px;margin:6px 0}
+.map{height:340px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#dfe9ec}
+.mapnote{font-size:13.5px;color:var(--mute);margin-top:6px}
+ul.list{margin:0;padding-left:22px}
+ul.list li{margin:6px 0}
+.hotel{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;background:#fff}
+.hotel .hn{font-size:19px;font-weight:800}
+.tag{display:inline-block;background:var(--okbg);color:var(--ok);border-radius:999px;padding:3px 10px;font-size:13.5px;font-weight:700;margin:4px 4px 0 0}
+.tag.gold{background:var(--goldbg);color:var(--gold)}
+.tag.red{background:var(--warnbg);color:var(--warn)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16px;margin:8px 0}
+.kv b{color:var(--mute);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{font-weight:800;font-size:18px;border-top:2px solid var(--ink)}
+.sos a.btn{margin:4px 0}
+.dayrow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.dayrow:last-child{border-bottom:0}
+.small{font-size:14px;color:var(--mute)}
+.lbl{background:#fff;border:2px solid var(--sea);color:var(--sea);border-radius:8px;padding:2px 6px;font-weight:800;font-size:12px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.num{background:var(--sea);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+summary{font-weight:800;font-size:17px;cursor:pointer}
+.strip{list-style:none;margin:0;padding:0}.strip li{display:flex;gap:12px;align-items:flex-start}.strip .dot{flex:0 0 40px;height:40px;border-radius:50%;background:var(--sand);border:3px solid var(--sea);display:flex;align-items:center;justify-content:center;font-size:20px}.strip .sl{flex:1;min-width:0;padding-bottom:4px}.strip .sl b{font-size:17px}.strip .tm{color:var(--sea);font-weight:800;font-size:15px;white-space:nowrap}.strip .road{margin:2px 0 8px 18px;border-left:4px dotted var(--sea2);padding:4px 0 4px 32px;color:var(--mute);font-size:14.5px}
+.strip li.night .dot{border-color:var(--gold);background:var(--goldbg)}
+.big911{display:block;text-align:center;background:var(--warn);color:#fff;text-decoration:none;border-radius:18px;padding:18px;font-size:30px;font-weight:900;margin:0 0 12px}
+.big911 small{display:block;font-size:15px;font-weight:600;opacity:.9}
+ol.steps{padding-left:24px;margin:6px 0 0}ol.steps li{margin:8px 0}
+.hero{background:linear-gradient(135deg,#e8f4f6,#fff);border:2px solid var(--sea)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}
+@media (max-width:380px){.leg{margin-left:22px}}
+</style>
+</head>
+<body>
+<header><h1 id="h-title"></h1><p id="h-sub"></p></header>
+<nav id="tabs"></nav>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script type="application/json" id="trip-data">__TRIP_JSON__</script>
+<script>
+(function(){
+var T=JSON.parse(document.getElementById('trip-data').textContent);
+var P=T.pins;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mapsBtn(k,label){var p=P[k];if(!p)return '';return '<a class="btn" href="'+esc(p.url)+'" target="_blank" rel="noopener">📍 '+(label||'Buksan sa Maps')+'</a>'}
+function qBtn(q){return '<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'" target="_blank" rel="noopener">📍 Buksan sa Maps</a>'}
+function dirUrl(r){var p=r.pin&&P[r.pin];var dest=p?(p.lat+','+p.lng):(r.q||'');return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'&travelmode=driving'}
+function placeUrl(r){return r.pin&&P[r.pin]?P[r.pin].url:(r.url||(r.q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.q):''))}
+function stopCls(r){var n=r.name||'';if(/LUNCH|Dinner|Breakfast|almusal/i.test(n))return ' meal';if(/☕|kape|coffee/i.test(n))return ' cafe';if(/⛽|FULL TANK|Petron|Shell|Caltex/.test(n+r.emoji))return ' gas';return ''}
+function tmin(t){var m=/(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(t||'');if(!m)return null;var h=+m[1]%12;if(/PM/i.test(m[3]))h+=12;return h*60+(+m[2])}
+function list(a){return a&&a.length?'<ul class="list">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':''}
+function gmCard(d){if(!d.gmaps)return '';return '<div class="card" style="border:2px solid var(--sea)"><h2>🧭 Google Maps (actual na ruta)</h2><p class="small" style="margin:0 0 8px">I-tap para makita ang totoong daan, km at oras sa Google Maps app. Kapag "Start" ang pinindot, turn-by-turn na ito.</p>'+d.gmaps.map(function(g){return '<a class="btn big'+(g.main?'':' alt')+'" style="text-align:left;line-height:1.3" href="'+esc(g.url)+'" target="_blank" rel="noopener">'+esc(g.label)+'</a>'}).join('')+'</div>'}
+function alertBox(a){if(!a)return '';return '<div class="alert '+(a.level||'gold')+'"><b>'+esc(a.title)+'</b>'+a.text+'</div>'}
+function sosItem(i){return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><b>'+esc(i.name)+'</b>'+(i.tel?' · <b style="color:var(--warn);white-space:nowrap">'+esc(i.tel)+'</b>':'')+'<div class="small">'+esc(i.note||'')+'</div>'+(i.tel?'<a class="btn" style="background:var(--warn)" href="tel:'+esc(i.tel.replace(/[^0-9+]/g,''))+'">📞 Tawag</a> ':'')+(i.pin?mapsBtn(i.pin,'Maps'):(i.q?qBtn(i.q):''))+'</div>'}
+var tabs=[{id:'plano',label:'🗺️ Plano'}];
+T.days.forEach(function(d){tabs.push({id:d.id,label:d.tab})});
+tabs=tabs.concat([{id:'tulugan',label:'🛏️ Tulugan'},{id:'backup',label:'🏨 Backup'},{id:'sos',label:'🆘 SOS'},{id:'iba',label:'➕ Iba pa'}]);
+document.getElementById('h-title').textContent=T.meta.title;
+document.getElementById('h-sub').textContent=T.meta.subtitle;
+document.title=T.meta.title;
+var nav=document.getElementById('tabs'),app=document.getElementById('app');
+var html='';
+// PLANO
+html+='<section id="s-plano">';
+html+='<div class="card noprint" id="countdown" style="text-align:center;border:2px solid var(--sea)"></div>';
+if(T.meta.pdf){var inFrame=false;try{inFrame=window.top!==window}catch(e){inFrame=true}
+ var pdfHref=T.meta.pdf;try{pdfHref=new URL(T.meta.pdf,location.href).href}catch(e){}
+ html+='<a class="btn big noprint" style="background:var(--gold);text-align:center" href="'+esc(pdfHref)+'" target="_blank" rel="noopener"'+(inFrame?'':' download')+'>📄 I-download ang PDF (buong plano, pang-offline)</a>'+
+ '<p class="small noprint" style="margin:6px 0 12px;text-align:center">Laging updated: bago ang ride, i-download ulit dito. Kapag nagbukas sa bagong tab, pindutin ang <b>Share / ⋮ → Download</b> para ma-save sa phone.</p>';}
+html+='<div class="card"><h2>👋 '+esc(T.overview.hello)+'</h2><p>'+T.overview.intro+'</p>';
+html+='<div class="chips">'+T.overview.chips.map(function(c){return '<div class="chip"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>'}).join('')+'</div></div>';
+html+='<div class="card hero"><h2>🧭 Actual na ruta sa Google Maps</h2><p class="small" style="margin:0 0 8px">I-tap para makita ang <b>totoong daan</b>, km at oras sa Google Maps app. Exact coordinates ang gamit, kaya hindi ito maliligaw sa ibang lugar.</p>'+
+ (T.overview.options||[]).filter(function(o){return o.loop_url}).map(function(o){return '<a class="btn big" style="text-align:left;line-height:1.3;min-height:64px;background:var(--gold)" href="'+esc(o.loop_url)+'" target="_blank" rel="noopener">'+esc(o.loop_label)+'</a>'}).join('')+
+ '<a class="btn big" style="text-align:left;line-height:1.3;min-height:64px" href="'+esc(T.overview.loop_url)+'" target="_blank" rel="noopener">'+esc(T.overview.loop_label)+'</a>'+
+ T.days.map(function(d){var g=d.gmaps.filter(function(x){return x.main})[0];return '<a class="btn big alt" style="text-align:left;line-height:1.3" href="'+esc(g.url)+'" target="_blank" rel="noopener">'+esc(g.label)+'</a>'}).join('')+'</div>';
+function stripHtml(st){return '<ul class="strip">'+st.map(function(s,i){return '<li'+(s[1].indexOf('tulog')>-1?' class="night"':'')+'><div class="dot">'+s[0]+'</div><div class="sl"><b>'+(s[4]?'<a href="'+esc(s[4])+'" target="_blank" rel="noopener">'+esc(s[1])+'</a>':esc(s[1]))+'</b> <span class="tm">'+esc(s[2])+'</span>'+(s[3]?'<div class="road">'+esc(s[3])+'</div>':'')+'</div></li>'}).join('')+'</ul>'}
+if(T.overview.options){
+ html+='<div class="card"><h2>🔀 2 ruta, iisang tulugan (Mansalay)</h2><p class="small" style="margin:0">Pumili ng isa. Nasa <b>D1 · A / D2 · A</b> tabs ang Option A, at nasa <b>D1 · B / D2 · B</b> ang Option B.</p></div>';
+ T.overview.options.forEach(function(o){html+='<div class="card" style="border:2px solid '+o.color+'"><h2>'+esc(o.title)+'</h2><p>'+o.summary+'</p>'+list(o.points)+'<h3 style="margin:14px 0 8px;font-size:17px">🛣️ Bayan por bayan</h3>'+stripHtml(o.strip||T.overview.strip)+'</div>'});
+}else{html+='<div class="card"><h2>🛣️ Ang loop, bayan por bayan</h2>'+stripHtml(T.overview.strip)+'</div>';}
+html+='<div class="card"><h2>📅 Bawat araw</h2>'+T.days.map(function(d){return '<div class="dayrow"><div><b>'+esc(d.tab)+' · '+esc(d.date)+'</b><br>'+esc(d.title)+'</div><div class="small" style="text-align:right;white-space:nowrap">'+esc(d.summary.layo)+'<br>'+esc(d.summary.takbo)+' takbo</div></div>'}).join('')+'</div>';
+html+=alertBox(T.overview.alert);
+html+='<div class="card"><h2>⭐ Highlights</h2>'+list(T.overview.highlights)+'</div>';
+html+='<div class="card"><h2>📌 Rules ng grupo</h2>'+list(T.overview.rules)+'</div>';
+html+='</section>';
+// DAYS
+T.days.forEach(function(d){
+ html+='<section id="s-'+d.id+'">';
+ html+='<div class="card"><h2>'+esc(d.tab)+' · '+esc(d.date)+'</h2><p style="margin:0 0 10px">'+esc(d.title)+'</p><div class="chips">'+
+ [['📏 Layo',d.summary.layo],['🏍️ Takbo',d.summary.takbo],['🚀 Alis',d.summary.alis],['🏁 Dating',d.summary.dating]].map(function(c){return '<div class="chip"><b>'+c[0]+'</b><span>'+esc(c[1])+'</span></div>'}).join('')+'</div></div>';
+ html+='<div class="nextbar" id="next-'+d.id+'" style="display:none"></div>';
+ html+='<div class="jump noprint"><a href="#'+d.id+'-tl">🕒 Timeline</a>'+(d.ferry?'<a href="#'+d.id+'-ferry">⛴️ RoRo</a>'+(d.ferry.outlets?'<a href="#'+d.id+'-outlets">🎟️ Ticket outlets</a>':''):'')+'<a href="#'+d.id+'-planb">🅱️ Plan B</a>'+(d.sos?'<a href="#'+d.id+'-sos">🆘 SOS</a>':'')+'</div>';
+ html+=gmCard(d);
+ html+=alertBox(d.alert);
+ html+='<div class="alert green"><b>🌤️ Panahon</b>'+d.weather+'</div>';
+ html+='<div class="card" id="'+d.id+'-tl"><h2>🕒 Timeline</h2><p class="small" style="margin:0 0 8px">I-tap ang <b>pangalan</b> o <b>📍</b> = makikita ang mismong lugar sa Google Maps. <b>🧭</b> = turn-by-turn papunta roon.</p><ul class="tl">';
+ var si=0;
+ d.rows.forEach(function(r){
+  if(r.type==='stop'){var u=placeUrl(r);si++;html+='<li class="stop'+stopCls(r)+'" id="'+d.id+'-st'+si+'" data-t="'+esc(r.time)+'" data-name="'+esc(r.name)+'" data-dir="'+esc(dirUrl(r))+'" data-url="'+esc(u)+'"><div class="time">'+esc(r.time)+'</div><div class="sbody"><div class="sname"><span class="ico">'+(r.emoji||'📍')+'</span> '+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>':esc(r.name))+'</div><div class="snote">'+r.note+'</div>'+(u?'<div class="sbtns"><a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">📍 Tingnan ang lugar</a><a class="btn alt" href="'+esc(dirUrl(r))+'" target="_blank" rel="noopener">🧭 Directions</a></div>':'')+'</div></li>'}
+  else{html+='<li class="leg">🏍️ '+esc(r.km)+' · '+esc(r.time)+(r.road?' · '+esc(r.road):'')+(r.note?'<br>'+r.note:'')+'</li>'}
+ });
+ html+='</ul></div>';
+ html+='<div class="card noprint"><h2>📲 GPX para sa offline</h2>'+
+ '<p class="small" style="margin:0 0 4px">📲 Ang <b>'+esc(d.gpx)+'</b> file ay ipapadala sa GC (Viber/Messenger). I-tap ito → Open in OsmAnd/Organic Maps.</p>'+
+ '<button class="btn big alt" data-gpx="'+d.id+'">📋 Kopyahin ang GPX ('+esc(d.gpx)+')</button><textarea readonly id="gpx-'+d.id+'" style="display:none;width:100%;height:120px;font:12px monospace;margin-top:6px;border-radius:10px;border:1px solid var(--line)"></textarea></div>';
+ html+='<div class="card"><h2>✅ To-do</h2>'+list(d.todo)+'</div>';
+ html+='<div class="card"><h2>💡 Payo ng Captain</h2>'+list(d.advice)+'</div>';
+ if(d.ferry){var F=d.ferry;html+='<div class="card" id="'+d.id+'-ferry" style="border:2px solid var(--sea)"><h2>'+esc(F.title)+'</h2><p class="small" style="margin:0 0 8px">'+F.intro+'</p>'+F.lines.map(function(l){return '<div style="padding:10px 0;border-bottom:1px dashed var(--line)"><b>'+esc(l.tag)+' '+esc(l.name)+'</b> · <b style="white-space:nowrap">'+esc(l.fare)+'</b><div style="margin:4px 0">'+l.times+'</div><div class="small">'+l.note+'</div>'+(l.tel?'<a class="btn" style="background:var(--warn)" href="tel:'+esc(l.tel.replace(/[^0-9+]/g,''))+'">📞 '+esc(l.tel)+'</a> ':'')+(l.book||[]).map(function(k){return '<a class="btn alt" href="'+esc(k[1])+'" target="_blank" rel="noopener">🎟️ '+esc(k[0])+'</a> '}).join('')+'</div>'}).join('')+'<p class="small" style="margin:8px 0 0">'+F.foot+'</p></div>';if(F.outlets){html+='<div class="card" id="'+d.id+'-outlets" style="border:2px solid var(--sea)"><h2>'+esc(F.outlets_title||'📍 Ticket / booking outlets')+'</h2>'+(F.outlets_intro?'<p class="small" style="margin:0 0 8px">'+F.outlets_intro+'</p>':'')+F.outlets.map(function(o){return '<div style="padding:10px 0;border-bottom:1px dashed var(--line)"><b>'+esc(o.name)+'</b><div class="small" style="margin:4px 0">'+o.note+'</div>'+(o.map?'<a class="btn big" href="'+esc(o.map)+'" target="_blank" rel="noopener">📍 Buksan sa Google Maps</a> ':'')+(o.tel?'<a class="btn" style="background:var(--warn)" href="tel:'+esc(o.tel.replace(/[^0-9+]/g,''))+'">📞 '+esc(o.tel)+'</a> ':'')+(o.links||[]).map(function(k){return '<a class="btn alt" href="'+esc(k[1])+'" target="_blank" rel="noopener">🎟️ '+esc(k[0])+'</a> '}).join('')+'</div>'}).join('')+'</div>';}if(F.steps){html+='<div class="card"><h2>'+esc(F.steps_title)+'</h2><ol style="padding-left:22px;margin:0">'+F.steps.map(function(s){return '<li style="margin:8px 0">'+s+'</li>'}).join('')+'</ol></div>';}}
+ html+='<div id="'+d.id+'-planb">'+alertBox({level:'gold',title:'🅱️ Plan B',text:d.plan_b})+'</div>';
+ if(d.sos)html+='<div class="card sos" id="'+d.id+'-sos" style="border:2px solid #f5b5ae"><h2>🆘 Malapit na tulong ngayong '+esc(d.tab)+'</h2>'+d.sos.map(sosItem).join('')+'<p class="small" style="margin:8px 0 0">Kumpletong listahan at 3 steps: 🆘 SOS tab.</p></div>';
+ html+='</section>';
+});
+// TULUGAN
+function hotelCard(h,main){
+ return '<div class="hotel">'+(main?'<span class="tag">✅ MAIN PICK</span>':'')+(h.tags||[]).map(function(t){return '<span class="tag '+(t[1]||'')+'">'+esc(t[0])+'</span>'}).join('')+
+ '<div class="hn" style="margin-top:6px">'+esc(h.name)+'</div><div class="kv">'+
+ '<b>Presyo</b><span>'+esc(h.price)+'</span><b>Per head</b><span><b style="color:var(--ink)">'+esc(h.per_head)+'</b></span><b>Rating</b><span>'+esc(h.rating)+'</span><b>Kwarto</b><span>'+h.room+'</span><b>Parking</b><span>'+h.parking+'</span><b>Phone</b><span>'+esc(h.phone)+'</span></div>'+
+ '<p class="small" style="margin:6px 0 10px">'+h.why+'</p>'+
+ (h.reviews&&h.reviews.length?'<div class="small" style="margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(0,0,0,.03)"><b>💬 Reviews</b><ul class="list" style="margin:4px 0 0">'+h.reviews.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>':'')+
+ (h.book?'<a class="btn" href="'+esc(h.book)+'" target="_blank" rel="noopener">🛎️ Booking.com</a> ':'')+
+ (h.links||[]).map(function(l){return '<a class="btn alt" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a> '}).join('')+
+ (h.pin?mapsBtn(h.pin,'Maps'):(h.q?qBtn(h.q):''))+'</div>';
+}
+html+='<section id="s-tulugan"><div class="card"><h2>🛏️ Tulugan</h2><p>'+T.hotels.intro+'</p></div>';
+T.hotels.nights.forEach(function(n){
+ if(n.groups){(n.groups||[]).forEach(function(g){html+='<div class="card"'+(g.border?' style="border:2px solid '+g.border+'"':'')+'><h2>'+esc(g.title)+'</h2>'+(g.intro?'<p>'+g.intro+'</p>':'')+(g.btns||[]).map(function(b){return '<a class="btn big" href="'+esc(b[1])+'" target="_blank" rel="noopener">'+esc(b[0])+'</a>'}).join('')+g.list.map(function(h,i){return '<div class="small" style="margin:10px 0 -2px"><b>#'+(i+1)+'</b></div>'+hotelCard(h,false)}).join('')+'</div>'});return}
+ html+='<div class="card"><h2>'+esc(n.label)+'</h2>'+hotelCard(n.main,true)+'</div>';
+ if(n.backup&&n.backup.length)html+='<div class="card"><h2>🏝️ 2 pang option (3 lahat)</h2>'+n.backup.map(function(h,i){return '<div class="small" style="margin:6px 0 -2px"><b>#'+(i+2)+'</b></div>'+hotelCard(h,false)}).join('')+'</div>'});
+html+=alertBox(T.hotels.note);
+if(T.hotels.other_sites)html+='<div class="card"><h2>🔎 Agoda · Airbnb · Facebook</h2>'+list(T.hotels.other_sites)+'</div>';
+html+='</section>';
+html+='<section id="s-backup"><div class="card"><h2>🏨 Backup na tulugan</h2><p>Kung naiwan ng barko, na-late, o umuulan. Ang mga option sa Mansalay ay nasa 🛏️ Tulugan tab.</p></div>';
+if(T.hotels.missed_boat){var M=T.hotels.missed_boat;
+ html+='<div class="card" style="border:2px solid var(--gold)"><h2>'+esc(M.title)+'</h2><p>'+M.intro+'</p></div>';
+ html+='<div class="card"><h2>'+esc(M.steps_title)+'</h2><ol class="steps">'+M.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>';
+ html+='<div class="card"><h2>🛏️ Tulugan sa Calapan (Dec 28)</h2>'+M.list.map(function(h,i){return hotelCard(h,i===0)}).join('')+'</div>';
+ html+=alertBox({level:'gold',title:'🌙 Paalala',text:M.foot});}
+html+='<div class="card"><h2>'+esc(T.hotels.planb_title)+'</h2>'+T.hotels.planb.map(function(h){return hotelCard(h,false)}).join('')+'</div>';
+html+='</section>';
+// SOS
+html+='<section id="s-sos" class="sos"><a class="big911" href="tel:911">📞 911<small>Emergency: pulis · ambulansya · bumbero</small></a>';
+html+='<div class="alert red"><b>🆘 Kapag may aksidente: 3 steps</b>'+T.safety.top+'<ol class="steps">'+T.safety.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>';
+if(T.insurance){var I=T.insurance;html+='<div class="card" style="border:2px solid var(--sea)"><h2>'+esc(I.title)+'</h2><p>'+I.intro+'</p><ol class="steps">'+I.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><div style="display:flex;gap:10px;overflow-x:auto;margin:10px 0">'+I.imgs.map(function(m){return '<figure style="margin:0;flex:0 0 46%"><img src="'+m[0]+'" alt="'+esc(m[1])+'" style="width:100%;border-radius:10px;border:1px solid #ddd"><figcaption class="small">'+esc(m[1])+'</figcaption></figure>'}).join('')+'</div><p class="small">'+I.warn+'</p></div>';}
+T.safety.groups.forEach(function(g){html+='<div class="card"><h2>'+esc(g.title)+'</h2>'+g.items.map(sosItem).join('')+'</div>'});
+html+='<div class="card"><h2>🧰 Safety rules</h2>'+list(T.safety.rules)+'</div></section>';
+// IBA PA
+html+='<section id="s-iba">';
+html+='<div class="card"><h2>💸 Budget per head</h2><table><tr><th>Item</th><th class="n">₱/head</th></tr>'+T.budget.items.map(function(i){return '<tr><td>'+esc(i[0])+(i[2]?'<div class="small">'+esc(i[2])+'</div>':'')+'</td><td class="n">'+esc(i[1])+'</td></tr>'}).join('')+'<tr class="total"><td>TOTAL (estimate)</td><td class="n">'+esc(T.budget.total)+'</td></tr></table><p class="small">'+T.budget.note+'</p></div>';
+html+='<div class="card"><h2>📴 Paano gamitin offline</h2><ol style="padding-left:22px;margin:0">'+T.offline.map(function(s){return '<li style="margin:8px 0">'+s+'</li>'}).join('')+'</ol></div>';
+html+='<div class="card noprint"><h2>🎬 Content plan (Tonying Travels)</h2>';
+T.content.forEach(function(c){html+='<details><summary>'+esc(c.title)+'</summary>'+(c.items?list(c.items):'<p>'+c.text+'</p>')+'</details>'});
+html+='</div>';
+html+='<div class="card"><h2>⚠️ I-check pa / Assumptions</h2>'+list(T.meta.assumptions)+'</div>';
+html+='<div class="card"><h2>📚 Sources</h2><ul class="list">'+T.sources.map(function(s){return '<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>'}).join('')+'</ul></div>';
+html+='</section>';
+app.innerHTML=html;
+document.getElementById('foot').textContent=T.meta.footer;
+// tabs
+function show(id){
+ tabs.forEach(function(t){document.getElementById('s-'+t.id).classList.toggle('on',t.id===id);var b=document.getElementById('b-'+t.id);b.classList.toggle('on',t.id===id)});
+ var b=document.getElementById('b-'+id);if(b&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'});
+ window.scrollTo(0,0);
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+tabs.forEach(function(t){var b=document.createElement('button');b.id='b-'+t.id;b.textContent=t.label;b.onclick=function(){show(t.id)};nav.appendChild(b)});
+// GPX fallback save
+document.querySelectorAll('[data-gpx]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-gpx'),g=T.gpx[id],ta=document.getElementById('gpx-'+id);ta.value=g;ta.style.display='block';
+ function manual(){ta.focus();ta.select();b.textContent='☝️ Naka-select na: Copy mo ang text sa ibaba'}
+ try{navigator.clipboard.writeText(g).then(function(){b.textContent='✅ Nakopya! I-paste sa Notes → i-save bilang .gpx'},manual)}catch(e){manual()}}});
+var start=(location.hash||'').slice(1);show(tabs.some(function(t){return t.id===start})?start:'plano');
+document.querySelectorAll('.jump a').forEach(function(a){a.onclick=function(e){e.preventDefault();var el=document.getElementById(a.getAttribute('href').slice(1));if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-70,behavior:'smooth'})}});
+function manila(){var n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()+480)*60000)}
+function pad(x){return (x<10?'0':'')+x}
+function tick(){
+ var m=manila(),iso=m.getFullYear()+'-'+pad(m.getMonth()+1)+'-'+pad(m.getDate()),now=m.getHours()*60+m.getMinutes();
+ T.days.forEach(function(d){var bar=document.getElementById('next-'+d.id);if(!bar)return;
+  document.querySelectorAll('#s-'+d.id+' .stop.next').forEach(function(x){x.classList.remove('next')});
+  if(!d.iso||d.iso!==iso){bar.style.display='none';return}
+  var st=[].slice.call(document.querySelectorAll('#s-'+d.id+' .stop')),nx=null;
+  for(var i=0;i<st.length;i++){var t=tmin(st[i].getAttribute('data-t'));if(t!==null&&t>=now-5){nx=st[i];break}}
+  if(!nx){bar.style.display='none';return}
+  nx.classList.add('next');var dt=tmin(nx.getAttribute('data-t'))-now;
+  bar.innerHTML='<div class="small" style="color:#d7f0f4">⏭️ Susunod na stop'+(dt>0?' · in '+(dt>=60?Math.floor(dt/60)+'h ':'')+(dt%60)+'m':' · ngayon na')+'</div><b>'+esc(nx.getAttribute('data-t'))+' · '+esc(nx.getAttribute('data-name'))+'</b><br>'+
+   (nx.getAttribute('data-dir')?'<a class="btn" href="'+esc(nx.getAttribute('data-dir'))+'" target="_blank" rel="noopener">🧭 Directions</a>':'')+'<a class="btn" href="#" data-goto="'+nx.id+'">👇 Ipakita sa timeline</a>';
+  bar.style.display='block';
+  var g=bar.querySelector('[data-goto]');if(g)g.onclick=function(e){e.preventDefault();var el=document.getElementById(g.getAttribute('data-goto'));window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-170,behavior:'smooth'})};
+ });
+ var c=document.getElementById('countdown');
+ if(c&&T.days[0]&&T.days[0].iso){var first=T.days[0],tt=tmin(first.summary.alis)||0,p=first.iso.split('-');
+  var target=Date.UTC(+p[0],+p[1]-1,+p[2],0,tt)-480*60000,ms=target-Date.now();
+  if(ms>0){var dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);c.innerHTML='<div class="small">⏳ Bago umalis ('+esc(first.date)+', '+esc(first.summary.alis)+')</div><div class="count">'+dd+' araw · '+hh+' oras · '+mm+' min</div>'}
+  else c.style.display='none'}
+}
+tick();setInterval(tick,60000);
+var toTop=document.createElement('button');toTop.id='totop';toTop.setAttribute('aria-label','Balik sa itaas');toTop.textContent='⬆';toTop.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(toTop);
+window.addEventListener('scroll',function(){toTop.style.display=window.pageYOffset>600?'block':'none'},{passive:true});
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(x){x.setAttribute('open','')})});
+})();
+</script>
+</body>
+</html>

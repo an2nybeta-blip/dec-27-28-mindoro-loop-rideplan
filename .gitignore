@@ -1,0 +1,18 @@
+# Build output (regenerate with build/make_all.sh)
+/trip.json
+/day-*.gpx
+/mindoro-loop-ride.html
+/mindoro-loop-ride.pdf
+/mindoro-loop-itinerary.pdf
+/mindoro-loop-itinerary.html
+/mindoro-loop-options.html
+/mindoro-loop-options-ABC.pdf
+/site/index.html
+/site/*.pdf
+/site/*.gpx
+# Netlify local state
+.netlify/
+# Python / Node
+__pycache__/
+node_modules/
+.env
